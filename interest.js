@@ -45,6 +45,7 @@
 
   function buildPayload({ firstName, lastName, email, phone, size, honey }) {
     const payload = {
+      name: `${firstName} ${lastName}`.trim(),
       'First name': firstName,
       'Last name': lastName,
       email,
