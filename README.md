@@ -24,10 +24,10 @@ section and posts to [FormSubmit](https://formsubmit.co) at
 (`waitlistEmail`, currently `pkinaus@gmail.com`) is the main destination and receives
 FormSubmit's one-time activation email. A copy is sent to `waitlistCc` (`ang.thompson62@gmail.com`) via FormSubmit's reserved `_cc`
 field, which the docs list alongside `_subject` and do not exclude from AJAX
-(unlike `_autoresponse`). The first real submission sends Angie a one-time
-activation email from FormSubmit; she needs to click the confirmation link before
+(unlike `_autoresponse`). The first real submission sends Paul a one-time
+activation email from FormSubmit; he needs to click the confirmation link before
 further submissions (and usually that first one) are forwarded. Do not submit a
-throwaway test just to "see if it works" unless she is ready to click that email.
+throwaway test just to "see if it works" unless he is ready to click that email.
 
 
 ## Flower subscriptions
