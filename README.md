@@ -20,9 +20,9 @@ Then open http://localhost:8765
 Until Stripe checkout is live, visitors can register interest for a weekly subscription
 starting in January 2027. The form (bunch size, email and phone) is in the **Register your interest**
 section and posts to [FormSubmit](https://formsubmit.co) at
-`https://formsubmit.co/ajax/<waitlistEmail>` so nothing needs a backend. Angie
-(`waitlistEmail`, currently `ang.thompson62@gmail.com`) is the main destination.
-A copy is sent to `waitlistCc` (`pkinaus@gmail.com`) via FormSubmit's reserved `_cc`
+`https://formsubmit.co/ajax/<waitlistEmail>` so nothing needs a backend. Paul
+(`waitlistEmail`, currently `pkinaus@gmail.com`) is the main destination and receives
+FormSubmit's one-time activation email. A copy is sent to `waitlistCc` (`ang.thompson62@gmail.com`) via FormSubmit's reserved `_cc`
 field, which the docs list alongside `_subject` and do not exclude from AJAX
 (unlike `_autoresponse`). The first real submission sends Angie a one-time
 activation email from FormSubmit; she needs to click the confirmation link before
