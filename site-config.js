@@ -6,7 +6,8 @@ window.TFF_CONFIG = {
   // Stripe customer portal login link (printed by `npm run setup`, or Stripe dashboard >
   // Settings > Billing > Customer portal). Subscribers sign in with an emailed code.
   portalLoginUrl: '',
-  // Where waitlist requests go when all spots are taken. Empty = point people to Instagram.
+  // Where expression-of-interest and waitlist requests go (FormSubmit AJAX endpoint
+  // is https://formsubmit.co/ajax/<this address>). Empty = point people to Instagram.
   waitlistEmail: 'ang.thompson62@gmail.com',
   instagramUrl: 'https://www.instagram.com/trampoline.flower.farm/',
 };

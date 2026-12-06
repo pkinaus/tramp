@@ -48,10 +48,14 @@
 
   function showFull(cap) {
     form.hidden = true;
+    const soon = el('subscribe-soon');
+    if (soon) soon.hidden = true;
     fullEl.hidden = false;
-    const contact = cfg.waitlistEmail
-      ? `<a href="mailto:${cfg.waitlistEmail}?subject=${encodeURIComponent('Flower subscription waitlist')}">Email Angie</a> to join the waitlist`
-      : `Message <a href="${cfg.instagramUrl}" target="_blank" rel="noopener noreferrer">@trampoline.flower.farm</a> to join the waitlist`;
+    const contact = document.getElementById('interest-form')
+      ? `<a href="#interest">Register your interest</a>`
+      : cfg.waitlistEmail
+        ? `<a href="mailto:${cfg.waitlistEmail}?subject=${encodeURIComponent('Flower subscription waitlist')}">Email Angie</a> to join the waitlist`
+        : `Message <a href="${cfg.instagramUrl}" target="_blank" rel="noopener noreferrer">@trampoline.flower.farm</a> to join the waitlist`;
     fullEl.innerHTML = `<p>All ${cap} subscription spots are taken. ${contact}, and we’ll be in touch when one opens.</p>`;
   }
 
@@ -63,8 +67,18 @@
 
   async function loadStatus() {
     if (!apiBase) {
-      spotsEl.textContent = `Subscriptions open soon. Limited to ${plans.maxSubscribers} spots.`;
+      form.hidden = true;
       button.disabled = true;
+      const soon = el('subscribe-soon');
+      if (soon) {
+        const lede = soon.querySelector('.subscribe__soon-lede');
+        if (lede) {
+          lede.textContent = `Subscriptions open in January 2027, limited to ${plans.maxSubscribers} spots.`;
+        }
+        soon.hidden = false;
+      } else {
+        spotsEl.innerHTML = `Subscriptions open in January 2027, limited to ${plans.maxSubscribers} spots. <a href="#interest">Register your interest</a>.`;
+      }
       return;
     }
     try {

@@ -29,7 +29,7 @@
         <a href="#how">How it works</a>
         <a href="#gallery">Flowers</a>
         <a href="#visit">Visit</a>
-        <a class="btn btn--small" href="#subscribe">Subscribe</a>
+        <a class="btn btn--small" href="#interest">Register interest</a>
       </nav>
     </div>
   </header>
@@ -47,7 +47,7 @@
             at the farm gate.
           </p>
           <div class="hero__actions">
-            <a class="btn btn--poppy" href="#subscribe">Subscribe from $30 a week</a>
+            <a class="btn btn--poppy" href="#interest">Register your interest</a>
             <a class="btn btn--ghost" href="#visit">Visit the farm gate</a>
           </div>
           <ul class="hero__facts" aria-label="Farm promises">
@@ -169,7 +169,94 @@
             </p>
             <noscript><p class="subscribe__fine">Subscribing needs JavaScript turned on.</p></noscript>
           </form>
+          <div class="subscribe__soon" id="subscribe-soon" hidden>
+            <p class="subscribe__soon-lede">Subscriptions open in January 2027, limited to 10 spots.</p>
+            <a class="btn btn--poppy subscribe__button" href="#interest">Register your interest</a>
+            <p class="subscribe__fine">Weekly bunches, farm-gate pickup Friday or Saturday afternoon.</p>
+          </div>
           <div class="subscribe__full" id="subscribe-full" hidden></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Expression of interest -->
+    <section id="interest" class="interest section" aria-labelledby="interest-heading">
+      <div class="wrap interest__inner">
+        <div class="interest__intro">
+          <p class="eyebrow">Expression of interest</p>
+          <h2 id="interest-heading">Register for a weekly bunch from January.</h2>
+          <p class="interest__lede">
+            Weekly flower subscriptions start in January 2027. Leave your email and
+            phone number and Angie will be in touch when spots open.
+          </p>
+          <ul class="interest__plans" aria-label="Weekly subscription prices">
+            <li>
+              <span class="interest__plan-name">Small bunch</span>
+              <span class="interest__plan-price">$30 <abbr title="Australian dollars">AUD</abbr></span>
+              <span class="interest__plan-note">every week</span>
+            </li>
+            <li>
+              <span class="interest__plan-name">Large bunch</span>
+              <span class="interest__plan-price">$50 <abbr title="Australian dollars">AUD</abbr></span>
+              <span class="interest__plan-note">every week</span>
+            </li>
+          </ul>
+          <p class="interest__pickup">
+            Weekly only. Pickup is at the farm gate on Wrexham Road, Thirroul,
+            Friday or Saturday afternoon.
+          </p>
+        </div>
+
+        <div class="interest__card">
+          <form id="interest-form" class="interest__form" novalidate>
+            <div class="hp" aria-hidden="true">
+              <label for="interest-company">Company</label>
+              <input type="text" id="interest-company" name="_honey" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="interest__field">
+              <label for="interest-email">Email</label>
+              <input
+                type="email"
+                id="interest-email"
+                name="email"
+                autocomplete="email"
+                required
+                aria-required="true"
+                aria-describedby="interest-error"
+                placeholder="you@example.com"
+              />
+            </div>
+            <div class="interest__field">
+              <label for="interest-phone">Phone number</label>
+              <input
+                type="tel"
+                id="interest-phone"
+                name="phone"
+                autocomplete="tel"
+                inputmode="tel"
+                required
+                aria-required="true"
+                aria-describedby="interest-phone-hint interest-error"
+                placeholder="04xx xxx xxx"
+                pattern="[+0-9(][0-9()\s.\-]{7,19}"
+              />
+              <p class="interest__hint" id="interest-phone-hint">
+                Australian mobile or landline, with or without spaces. +61 is fine.
+              </p>
+            </div>
+            <p class="interest__consent">
+              Your details are only used to contact you about flower subscriptions.
+            </p>
+            <button class="btn btn--poppy interest__button" id="interest-button" type="submit">
+              Register your interest
+            </button>
+            <p class="interest__error" id="interest-error" role="alert"></p>
+            <p class="interest__success" id="interest-success" hidden aria-live="polite" tabindex="-1">
+              Thank you — Angie has your details and will be in touch about January subscriptions.
+            </p>
+            <noscript><p class="interest__fine">Registering interest needs JavaScript turned on.</p></noscript>
+          </form>
         </div>
       </div>
     </section>
@@ -285,5 +372,6 @@
   </footer>
   <script src="site-config.js"></script>
   <script src="subscribe.js" defer></script>
+  <script src="interest.js" defer></script>
 </body>
 </html>

@@ -573,11 +573,178 @@ h2 em,
   color: var(--ink-soft);
 }
 
+
+.subscribe__soon-lede {
+  margin: 0 0 1.25rem;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
 .subscribe__full p {
   margin: 0;
   font-family: var(--serif);
   font-size: 1.3rem;
   line-height: 1.4;
+}
+
+
+/* —— Expression of interest —— */
+.interest {
+  background:
+    radial-gradient(50rem 30rem at 0% 0%, var(--butter) 0%, transparent 55%),
+    var(--cream);
+}
+
+.interest__inner {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4rem);
+  align-items: start;
+}
+
+.interest__lede {
+  margin: 1.4rem 0 0;
+  max-width: 32rem;
+  color: var(--ink-soft);
+}
+
+.interest__plans {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem;
+  max-width: 32rem;
+}
+
+.interest__plans li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 1.1rem 1.15rem 1rem;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+}
+
+.interest__plan-name {
+  font-weight: 600;
+}
+
+.interest__plan-price {
+  font-family: var(--serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--poppy);
+  letter-spacing: -0.02em;
+}
+
+.interest__plan-price abbr {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--ink-soft);
+}
+
+.interest__plan-note {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.interest__pickup {
+  margin: 1.15rem 0 0;
+  max-width: 32rem;
+  color: var(--ink-soft);
+}
+
+.interest__card {
+  background: var(--paper);
+  border-radius: calc(var(--radius) + 6px);
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  box-shadow: 0 30px 60px -36px rgba(34, 53, 42, 0.45);
+}
+
+.interest__field {
+  margin: 0 0 1.15rem;
+}
+
+.interest__field label {
+  display: block;
+  margin: 0 0 0.4rem;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.interest__field input {
+  width: 100%;
+  min-height: 3.2rem;
+  padding: 0.85rem 1.1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  font: 500 1rem/1.4 var(--sans);
+  color: var(--ink);
+}
+
+.interest__field input::placeholder {
+  color: #8a9a8d;
+}
+
+.interest__field input:hover {
+  border-color: var(--pink-deep);
+}
+
+.interest__field input:focus {
+  outline: 3px solid var(--poppy-bright);
+  outline-offset: 2px;
+  border-color: var(--leaf);
+}
+
+.interest__hint,
+.interest__consent,
+.interest__fine {
+  margin: 0.45rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.interest__consent {
+  margin: 0.25rem 0 1.25rem;
+}
+
+.interest__button {
+  width: 100%;
+  min-height: 3.4rem;
+  font-size: 1.0625rem;
+}
+
+.interest__error {
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
+  color: #a3271a;
+}
+
+.interest__error:empty {
+  display: none;
+}
+
+.interest__success {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+/* Honeypot: off-screen so people never see it, but naive bots still fill it in */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 /* —— How it works —— */
@@ -909,6 +1076,11 @@ h2 em,
 
   .subscribe__inner {
     grid-template-columns: 0.95fr 1.05fr;
+  }
+
+  .interest__inner {
+    grid-template-columns: 0.95fr 1.05fr;
+    align-items: center;
   }
 
   .how__steps {

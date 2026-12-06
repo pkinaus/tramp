@@ -15,6 +15,18 @@ Then open http://localhost:8765
 - Photo-forward layout matched to the Instagram aesthetic.
 - Images under `images/` are web-sized copies of Trampoline Flower Farm Instagram photos (originals in the farm's Instagram); confirm Angie is happy with each before a public launch.
 
+## Expression of interest
+
+Until Stripe checkout is live, visitors can register interest for a weekly subscription
+starting in January 2027. The form (email and phone) is in the **Register your interest**
+section and posts to [FormSubmit](https://formsubmit.co) at
+`https://formsubmit.co/ajax/<waitlistEmail>` so nothing needs a backend. The first real
+submission sends Angie a one-time activation email from FormSubmit; she needs to click
+the confirmation link before further submissions (and usually that first one) are
+forwarded to `ang.thompson62@gmail.com`. Do not submit a throwaway test just to "see if
+it works" unless she is ready to click that email.
+
+
 ## Flower subscriptions
 
 Subscribers choose a bunch (small $30 or large $50, AUD), a weekly plan (charged and
@@ -27,8 +39,9 @@ checkout page, so no card details ever touch this site. Subscriptions are capped
 | Piece | Where | What it does |
 | --- | --- | --- |
 | `plans.json` | website | **The one place for prices, the subscriber cap and pickup days.** Amounts are in cents. |
-| `site-config.js` | website | Backend URL, portal login link, waitlist email. |
+| `site-config.js` | website | Backend URL, portal login link, waitlist email (also the FormSubmit destination). |
 | `index.html` + `subscribe.js` | website | Subscription form, "spots left", waitlist note when full. |
+| `index.html` + `interest.js` | website | January expression-of-interest form (email + phone) posted to FormSubmit AJAX. |
 | `success.html`, `cancel.html` | website | Where Stripe sends people after checkout. |
 | `backend/` | Cloudflare Worker | Small API: spots left, start checkout, open customer portal, Stripe webhook. |
 | `backend/scripts/setup-stripe.mjs` | your computer | Creates the products, 4 prices, customer portal (and optionally the webhook) in Stripe. Safe to re-run. |
