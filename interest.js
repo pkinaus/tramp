@@ -38,8 +38,15 @@
     return checked ? checked.value : '';
   }
 
-  function buildPayload({ email, phone, size, honey }) {
+  function isValidName(value) {
+    const v = String(value || '').trim();
+    return v.length >= 1 && v.length <= 80;
+  }
+
+  function buildPayload({ firstName, lastName, email, phone, size, honey }) {
     const payload = {
+      'First name': firstName,
+      'Last name': lastName,
       email,
       phone,
       'Bunch size': size,
@@ -64,6 +71,7 @@
     },
     buildPayload,
     isValidPhone,
+    isValidName,
   };
 
   form.addEventListener('submit', async (event) => {
@@ -71,6 +79,8 @@
     errorEl.textContent = '';
     successEl.hidden = true;
 
+    const firstName = (form.elements.firstName.value || '').trim();
+    const lastName = (form.elements.lastName.value || '').trim();
     const email = (form.elements.email.value || '').trim();
     const phone = (form.elements.phone.value || '').trim();
     const size = selectedSize();
@@ -80,6 +90,16 @@
       errorEl.textContent = 'Please choose a bunch size.';
       const first = form.querySelector('input[name="size"]');
       if (first) first.focus();
+      return;
+    }
+    if (!isValidName(firstName)) {
+      errorEl.textContent = 'Please enter your first name.';
+      form.elements.firstName.focus();
+      return;
+    }
+    if (!isValidName(lastName)) {
+      errorEl.textContent = 'Please enter your last name.';
+      form.elements.lastName.focus();
       return;
     }
     if (!email || !form.elements.email.checkValidity()) {
@@ -97,7 +117,7 @@
     button.textContent = 'Sending…';
 
     const endpoint = window.TFF_INTEREST.endpointFor(emailTo);
-    const body = buildPayload({ email, phone, size, honey });
+    const body = buildPayload({ firstName, lastName, email, phone, size, honey });
 
     try {
       const res = await fetch(endpoint, {

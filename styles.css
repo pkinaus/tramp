@@ -528,6 +528,11 @@ h2 em,
   outline-offset: 2px;
 }
 
+.subscribe__fixed {
+  margin: 0 0 1.25rem;
+  font-weight: 500;
+}
+
 .subscribe__summary {
   margin: 0.25rem 0 0.35rem;
   font-weight: 500;
@@ -700,6 +705,12 @@ h2 em,
   border-radius: calc(var(--radius) + 6px);
   padding: clamp(1.5rem, 5vw, 2.5rem);
   box-shadow: 0 30px 60px -36px rgba(34, 53, 42, 0.45);
+}
+
+.interest__names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 0.75rem;
 }
 
 .interest__field {
@@ -1033,6 +1044,12 @@ h2 em,
   .ribbon p {
     white-space: normal;
     line-height: 1.7;
+  }
+}
+
+@media (max-width: 360px) {
+  .interest__names {
+    grid-template-columns: 1fr;
   }
 }
 

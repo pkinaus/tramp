@@ -18,7 +18,7 @@ Then open http://localhost:8765
 ## Expression of interest
 
 Until Stripe checkout is live, visitors can register interest for a weekly subscription
-starting in January 2027. The form (bunch size, email and phone) is in the **Register your interest**
+starting in January 2027. The form (bunch size, first name, last name, email and phone) is in the **Register your interest**
 section and posts to [FormSubmit](https://formsubmit.co) at
 `https://formsubmit.co/ajax/<waitlistEmail>` so nothing needs a backend. Paul
 (`waitlistEmail`, currently `pkinaus@gmail.com`) is the main destination and receives
@@ -33,8 +33,8 @@ throwaway test just to "see if it works" unless he is ready to click that email.
 ## Flower subscriptions
 
 Subscribers choose a bunch (small $30 or large $50, AUD), a weekly plan (charged and
-picked up every week) and a pickup afternoon
-(Friday or Saturday) at the farm gate in Thirroul. Payment happens on Stripe's own hosted
+picked up every week) and pickup on Friday afternoon
+at the farm gate in Thirroul. Payment happens on Stripe's own hosted
 checkout page, so no card details ever touch this site. Subscriptions are capped (10 by default).
 
 ### How it fits together
@@ -44,7 +44,7 @@ checkout page, so no card details ever touch this site. Subscriptions are capped
 | `plans.json` | website | **The one place for prices, the subscriber cap and pickup days.** Amounts are in cents. |
 | `site-config.js` | website | Backend URL, portal login link, waitlist email (also the FormSubmit destination). |
 | `index.html` + `subscribe.js` | website | Subscription form, "spots left", waitlist note when full. |
-| `index.html` + `interest.js` | website | January expression-of-interest form (bunch size, email and phone) posted to FormSubmit AJAX. |
+| `index.html` + `interest.js` | website | January expression-of-interest form (bunch size, name, email and phone) posted to FormSubmit AJAX. |
 | `success.html`, `cancel.html` | website | Where Stripe sends people after checkout. |
 | `backend/` | Cloudflare Worker | Small API: spots left, start checkout, open customer portal, Stripe webhook. |
 | `backend/scripts/setup-stripe.mjs` | your computer | Creates the products, 4 prices, customer portal (and optionally the webhook) in Stripe. Safe to re-run. |
@@ -101,8 +101,9 @@ subscription with the test card `4242 4242 4242 4242`, then repeat steps 2–6 w
    It prints a `whsec_...` signing secret once; save it with `npx wrangler secret put STRIPE_WEBHOOK_SECRET`.
    (Or add the endpoint in Stripe: Developers → Webhooks, with the five events listed in the script.)
 5. **Point the website at the backend.** In `site-config.js` set `apiBase` to the Worker URL,
-   `portalLoginUrl` to the link from step 2, and `waitlistEmail` to Angie's address (if left
-   empty, the "full" message points people to Instagram).
+   `portalLoginUrl` to the link from step 2, and keep `waitlistEmail` as Paul's address
+   (the FormSubmit destination; `waitlistCc` is Angie's). If `waitlistEmail` is left
+   empty, the "full" message points people to Instagram.
 6. **Turn on GitHub Pages.** GitHub repo → Settings → Pages → Deploy from a branch → `main`, folder
    `/ (root)`. The site appears at https://pkinaus.github.io/tramp/ (a custom domain can be added there later;
    if so, update `SITE_URL`, `ALLOWED_ORIGINS` and re-run setup with the new `--site-url`).

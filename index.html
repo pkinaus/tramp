@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Trampoline Flower Farm: seasonal cut flowers grown in a Thirroul backyard on Dharawal Country. No plastics, no pesticides. Weekly flower subscription with farm-gate pickup, Friday or Saturday afternoon." />
+  <meta name="description" content="Trampoline Flower Farm: seasonal cut flowers grown in a Thirroul backyard on Dharawal Country. No plastics, no pesticides. Weekly flower subscription with farm-gate pickup, Friday afternoon." />
   <meta name="theme-color" content="#fbf3e7" />
   <meta property="og:title" content="Trampoline Flower Farm · Thirroul" />
   <meta property="og:description" content="Seasonal bunches from a backyard flower farm in Thirroul. Weekly subscription, farm-gate pickup." />
@@ -125,7 +125,7 @@
           <h2 id="subscribe-heading">Your bunch, set aside every week.</h2>
           <p class="subscribe__lede">
             A bunch set aside for you at the farm gate every week. Pick it up
-            on Wrexham Road, Friday or Saturday afternoon. Billing pauses in the
+            on Wrexham Road, Friday afternoon. Billing pauses in the
             off-season; cancel any time.
           </p>
           <figure class="subscribe__figure">
@@ -151,10 +151,11 @@
               <legend>How often</legend>
               <div class="subscribe__choices" id="choices-frequency"></div>
             </fieldset>
-            <fieldset>
+            <fieldset id="fieldset-day">
               <legend>Pickup at the gate</legend>
               <div class="subscribe__choices" id="choices-day"></div>
             </fieldset>
+            <p class="subscribe__fixed" id="subscribe-pickup-note" hidden></p>
 
             <p class="subscribe__summary" id="subscribe-summary" aria-live="polite"></p>
             <p class="subscribe__spots" id="subscribe-spots" aria-live="polite">Checking spots…</p>
@@ -172,7 +173,7 @@
           <div class="subscribe__soon" id="subscribe-soon" hidden>
             <p class="subscribe__soon-lede">Subscriptions open in January 2027, limited to 10 spots.</p>
             <a class="btn btn--poppy subscribe__button" href="#interest">Register your interest</a>
-            <p class="subscribe__fine">Weekly bunches, farm-gate pickup Friday or Saturday afternoon.</p>
+            <p class="subscribe__fine">Weekly bunches, farm-gate pickup Friday afternoon.</p>
           </div>
           <div class="subscribe__full" id="subscribe-full" hidden></div>
         </div>
@@ -188,7 +189,7 @@
           <h2 id="interest-heading">Register for a weekly bunch from January.</h2>
           <p class="interest__lede">
             Weekly flower subscriptions start in January 2027. Choose a bunch size,
-            leave your email and phone number, and Angie will be in touch when spots open.
+            leave your name, email and phone number, and Angie will be in touch when spots open.
           </p>
           <ul class="interest__plans" aria-label="Weekly subscription prices">
             <li>
@@ -204,7 +205,7 @@
           </ul>
           <p class="interest__pickup">
             Weekly only. Pickup is at the farm gate on Wrexham Road, Thirroul,
-            Friday or Saturday afternoon.
+            Friday afternoon.
           </p>
         </div>
 
@@ -227,6 +228,38 @@
                 </label>
               </div>
             </fieldset>
+            <div class="interest__names">
+              <div class="interest__field">
+                <label for="interest-first-name">First name</label>
+                <input
+                  type="text"
+                  id="interest-first-name"
+                  name="firstName"
+                  autocomplete="given-name"
+                  autocapitalize="words"
+                  spellcheck="false"
+                  required
+                  aria-required="true"
+                  aria-describedby="interest-error"
+                  maxlength="80"
+                />
+              </div>
+              <div class="interest__field">
+                <label for="interest-last-name">Last name</label>
+                <input
+                  type="text"
+                  id="interest-last-name"
+                  name="lastName"
+                  autocomplete="family-name"
+                  autocapitalize="words"
+                  spellcheck="false"
+                  required
+                  aria-required="true"
+                  aria-describedby="interest-error"
+                  maxlength="80"
+                />
+              </div>
+            </div>
             <div class="interest__field">
               <label for="interest-email">Email</label>
               <input
@@ -287,8 +320,8 @@
           </li>
           <li>
             <span class="how__num" aria-hidden="true">2</span>
-            <h3>Pick your day</h3>
-            <p>Collect on Friday or Saturday afternoon, whichever suits your week.</p>
+            <h3>Friday afternoon</h3>
+            <p>Collect at the farm gate on Friday afternoon, same time each week.</p>
           </li>
           <li>
             <span class="how__num" aria-hidden="true">3</span>
@@ -343,7 +376,7 @@
             </div>
             <div>
               <dt>When</dt>
-              <dd>Friday &amp; Saturday afternoons</dd>
+              <dd>Friday afternoon</dd>
             </div>
             <div>
               <dt>What’s at the gate</dt>

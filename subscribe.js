@@ -135,6 +135,14 @@
       radios(el('choices-frequency'), 'frequency', p.frequencies, (f) => `${f.label} <em>${f.note}</em>`);
       if (p.frequencies.length < 2) el('fieldset-frequency').hidden = true;
       radios(el('choices-day'), 'pickupDay', p.pickupDays, (d) => d.label);
+      if (p.pickupDays.length < 2) {
+        el('fieldset-day').hidden = true;
+        const note = el('subscribe-pickup-note');
+        if (note && p.pickupDays[0]) {
+          note.hidden = false;
+          note.textContent = `Pickup is ${p.pickupDays[0].label} at the farm gate.`;
+        }
+      }
       updateSummary();
       return loadStatus();
     })

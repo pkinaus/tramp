@@ -27,10 +27,6 @@
     {
       "id": "friday",
       "label": "Friday afternoon"
-    },
-    {
-      "id": "saturday",
-      "label": "Saturday afternoon"
     }
   ],
   "pickup": "Farm gate, Wrexham Road, Thirroul"
