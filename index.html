@@ -187,8 +187,8 @@
           <p class="eyebrow">Expression of interest</p>
           <h2 id="interest-heading">Register for a weekly bunch from January.</h2>
           <p class="interest__lede">
-            Weekly flower subscriptions start in January 2027. Leave your email and
-            phone number and Angie will be in touch when spots open.
+            Weekly flower subscriptions start in January 2027. Choose a bunch size,
+            leave your email and phone number, and Angie will be in touch when spots open.
           </p>
           <ul class="interest__plans" aria-label="Weekly subscription prices">
             <li>
@@ -214,6 +214,19 @@
               <label for="interest-company">Company</label>
               <input type="text" id="interest-company" name="_honey" tabindex="-1" autocomplete="off" />
             </div>
+            <fieldset>
+              <legend>Bunch size</legend>
+              <div class="interest__choices">
+                <label class="choice" for="interest-size-small">
+                  <input type="radio" name="size" id="interest-size-small" value="Small ($30 AUD/week)" required />
+                  <span>Small <em>$30 AUD/week</em></span>
+                </label>
+                <label class="choice" for="interest-size-large">
+                  <input type="radio" name="size" id="interest-size-large" value="Large ($50 AUD/week)" required />
+                  <span>Large <em>$50 AUD/week</em></span>
+                </label>
+              </div>
+            </fieldset>
             <div class="interest__field">
               <label for="interest-email">Email</label>
               <input

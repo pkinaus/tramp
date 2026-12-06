@@ -18,13 +18,16 @@ Then open http://localhost:8765
 ## Expression of interest
 
 Until Stripe checkout is live, visitors can register interest for a weekly subscription
-starting in January 2027. The form (email and phone) is in the **Register your interest**
+starting in January 2027. The form (bunch size, email and phone) is in the **Register your interest**
 section and posts to [FormSubmit](https://formsubmit.co) at
-`https://formsubmit.co/ajax/<waitlistEmail>` so nothing needs a backend. The first real
-submission sends Angie a one-time activation email from FormSubmit; she needs to click
-the confirmation link before further submissions (and usually that first one) are
-forwarded to `ang.thompson62@gmail.com`. Do not submit a throwaway test just to "see if
-it works" unless she is ready to click that email.
+`https://formsubmit.co/ajax/<waitlistEmail>` so nothing needs a backend. Angie
+(`waitlistEmail`, currently `ang.thompson62@gmail.com`) is the main destination.
+A copy is sent to `waitlistCc` (`pkinaus@gmail.com`) via FormSubmit's reserved `_cc`
+field, which the docs list alongside `_subject` and do not exclude from AJAX
+(unlike `_autoresponse`). The first real submission sends Angie a one-time
+activation email from FormSubmit; she needs to click the confirmation link before
+further submissions (and usually that first one) are forwarded. Do not submit a
+throwaway test just to "see if it works" unless she is ready to click that email.
 
 
 ## Flower subscriptions
@@ -41,7 +44,7 @@ checkout page, so no card details ever touch this site. Subscriptions are capped
 | `plans.json` | website | **The one place for prices, the subscriber cap and pickup days.** Amounts are in cents. |
 | `site-config.js` | website | Backend URL, portal login link, waitlist email (also the FormSubmit destination). |
 | `index.html` + `subscribe.js` | website | Subscription form, "spots left", waitlist note when full. |
-| `index.html` + `interest.js` | website | January expression-of-interest form (email + phone) posted to FormSubmit AJAX. |
+| `index.html` + `interest.js` | website | January expression-of-interest form (bunch size, email and phone) posted to FormSubmit AJAX. |
 | `success.html`, `cancel.html` | website | Where Stripe sends people after checkout. |
 | `backend/` | Cloudflare Worker | Small API: spots left, start checkout, open customer portal, Stripe webhook. |
 | `backend/scripts/setup-stripe.mjs` | your computer | Creates the products, 4 prices, customer portal (and optionally the webhook) in Stripe. Safe to re-run. |

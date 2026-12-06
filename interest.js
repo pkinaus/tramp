@@ -33,10 +33,16 @@
   }
 
   // Exported for a dry-run shape check — never called against FormSubmit from tests.
-  function buildPayload({ email, phone, honey }) {
-    return {
+  function selectedSize() {
+    const checked = form.querySelector('input[name="size"]:checked');
+    return checked ? checked.value : '';
+  }
+
+  function buildPayload({ email, phone, size, honey }) {
+    const payload = {
       email,
       phone,
+      'Bunch size': size,
       interest: 'Weekly flower subscription starting January 2027',
       _subject: SUBJECT,
       _captcha: 'false',
@@ -44,6 +50,11 @@
       _replyto: email,
       _honey: honey || '',
     };
+    // _cc is a documented FormSubmit reserved field (same list as _subject). The
+    // docs only exclude _autoresponse from AJAX; _cc is sent in the JSON body.
+    const cc = (cfg.waitlistCc || '').trim();
+    if (cc) payload._cc = cc;
+    return payload;
   }
 
   window.TFF_INTEREST = {
@@ -62,8 +73,15 @@
 
     const email = (form.elements.email.value || '').trim();
     const phone = (form.elements.phone.value || '').trim();
+    const size = selectedSize();
     const honey = form.elements._honey ? form.elements._honey.value : '';
 
+    if (!size) {
+      errorEl.textContent = 'Please choose a bunch size.';
+      const first = form.querySelector('input[name="size"]');
+      if (first) first.focus();
+      return;
+    }
     if (!email || !form.elements.email.checkValidity()) {
       errorEl.textContent = 'Please enter a valid email address.';
       form.elements.email.focus();
@@ -79,7 +97,7 @@
     button.textContent = 'Sending…';
 
     const endpoint = window.TFF_INTEREST.endpointFor(emailTo);
-    const body = buildPayload({ email, phone, honey });
+    const body = buildPayload({ email, phone, size, honey });
 
     try {
       const res = await fetch(endpoint, {

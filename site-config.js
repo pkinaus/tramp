@@ -9,5 +9,8 @@ window.TFF_CONFIG = {
   // Where expression-of-interest and waitlist requests go (FormSubmit AJAX endpoint
   // is https://formsubmit.co/ajax/<this address>). Empty = point people to Instagram.
   waitlistEmail: 'ang.thompson62@gmail.com',
+  // Extra FormSubmit recipient(s), comma-separated. Sent as the reserved _cc field
+  // so Angie stays the main destination and copies go to these addresses.
+  waitlistCc: 'pkinaus@gmail.com',
   instagramUrl: 'https://www.instagram.com/trampoline.flower.farm/',
 };
